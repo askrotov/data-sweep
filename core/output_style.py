@@ -9,7 +9,7 @@ Modes are machine keys and are never translated:
   regional - every output file uses a semicolon and a decimal comma
   dot      - every output file uses a comma and a decimal point
 
-The choice is made once and persisted in ~/.data_inspector.json.
+The choice is made once and persisted in ~/.data_sweep.json.
 Legacy Russian mode values are accepted and normalized, so a settings
 file written by an earlier version migrates automatically.
 """
@@ -19,7 +19,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-SETTINGS_FILE = Path.home() / ".data_inspector.json"
+SETTINGS_FILE = Path.home() / ".data_sweep.json"
 
 MODE_INHERIT = "inherit"
 MODE_REGIONAL = "regional"

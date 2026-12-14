@@ -384,8 +384,8 @@ class MainWindow(QMainWindow):
 
     # ------------------------------------------------------------------
     def retranslate(self) -> None:
-        self.setWindowTitle(_tr("Data Inspector - stage pipeline",
-                                "Data Inspector - конвейер стадий"))
+        self.setWindowTitle(_tr("Data Sweep - stage pipeline",
+                                "Data Sweep - конвейер стадий"))
         for key, title in MENU_TITLES.items():
             self.menus[key].setTitle(_tr(*title))
         for name, title in ACTION_TITLES.items():

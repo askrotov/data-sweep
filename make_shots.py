@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic interface screenshots for Data Inspector.
+"""Deterministic interface screenshots for Data Sweep.
 
 Run:
     uv run python make_shots.py

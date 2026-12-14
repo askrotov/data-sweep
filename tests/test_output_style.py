@@ -101,7 +101,7 @@ def test_write_csv_creates_parent(tmp_path: Path):
 def test_save_and_load_roundtrip(tmp_path: Path, monkeypatch):
     import core.output_style as module
 
-    settings_file = tmp_path / ".data_inspector.json"
+    settings_file = tmp_path / ".data_sweep.json"
     monkeypatch.setattr(module, "SETTINGS_FILE", settings_file)
 
     style = OutputStyle(mode="dot", encoding="cp1251")
@@ -119,7 +119,7 @@ def test_save_and_load_roundtrip(tmp_path: Path, monkeypatch):
 def test_load_falls_back_on_broken_file(tmp_path: Path, monkeypatch):
     import core.output_style as module
 
-    settings_file = tmp_path / ".data_inspector.json"
+    settings_file = tmp_path / ".data_sweep.json"
     settings_file.write_text("{ not json", encoding="utf-8")
     monkeypatch.setattr(module, "SETTINGS_FILE", settings_file)
     style = OutputStyle.load()
@@ -129,7 +129,7 @@ def test_load_falls_back_on_broken_file(tmp_path: Path, monkeypatch):
 def test_load_repairs_unknown_values(tmp_path: Path, monkeypatch):
     import core.output_style as module
 
-    settings_file = tmp_path / ".data_inspector.json"
+    settings_file = tmp_path / ".data_sweep.json"
     settings_file.write_text(
         json.dumps({"mode": "nonsense", "encoding": "koi8"}), encoding="utf-8"
     )

@@ -1,4 +1,4 @@
-﻿# Data Inspector, visual tour
+﻿# Data Sweep, visual tour
 
 Screenshots of the real interface, captured headless by `make_shots.py` from the demo catalog. Regenerate them with:
 
@@ -6,7 +6,7 @@ Screenshots of the real interface, captured headless by `make_shots.py` from the
 uv run python make_shots.py --ru
 ```
 
-Data Inspector inspects a catalog of tabular files, loads the selected ones into pandas, cleans them through four documented stages and compares the statistics before and after. Desktop GUI on PySide6 and Matplotlib, plus a headless CLI for scripts. Python 3.11 to 3.14, MIT license.
+Data Sweep inspects a catalog of tabular files, loads the selected ones into pandas, cleans them through four documented stages and compares the statistics before and after. Desktop GUI on PySide6 and Matplotlib, plus a headless CLI for scripts. Python 3.11 to 3.14, MIT license.
 
 ---
 
@@ -168,10 +168,10 @@ English is the default, Russian is one click away from the Service menu or the r
 ## 7. Try it in three commands
 
 ```bash
-git clone https://github.com/askrotov/data-inspector.git
-cd data-inspector
+git clone https://github.com/askrotov/data-sweep.git
+cd data-sweep
 uv venv && uv sync --extra dev
-uv run data-inspector --lang ru
+uv run data-sweep --lang ru
 ```
 
 Windows users run `install.bat` once, then start the program with `run.bat`.
@@ -179,7 +179,7 @@ Windows users run `install.bat` once, then start the program with `run.bat`.
 Headless mode runs the same pipeline without a display:
 
 ```bash
-uv run data-inspector-cli data out --spline --fill median
+uv run data-sweep-cli data out --spline --fill median
 ```
 
 126 core tests, ruff clean, CI on Python 3.11 to 3.14. Full walkthrough in [USAGE.md](../USAGE.md), feature list in [README.md](../README.md).

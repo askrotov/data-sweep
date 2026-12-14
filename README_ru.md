@@ -1,6 +1,6 @@
-﻿# Data Inspector
+﻿# Data Sweep
 
-[![CI](https://github.com/askrotov/data-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/askrotov/data-inspector/actions/workflows/ci.yml)
+[![CI](https://github.com/askrotov/data-sweep/actions/workflows/ci.yml/badge.svg)](https://github.com/askrotov/data-sweep/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -42,8 +42,8 @@
 Проект использует [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/askrotov/data-inspector.git
-cd data-inspector
+git clone https://github.com/askrotov/data-sweep.git
+cd data-sweep
 uv venv
 uv sync --extra dev
 ```
@@ -65,17 +65,17 @@ pip install -e ".[dev]"
 Конвейер без интерфейса в Windows:
 
 ```bat
-.venv\Scripts\data-inspector-cli.exe --demo data
-.venv\Scripts\data-inspector-cli.exe data out --fill mean
+.venv\Scripts\data-sweep-cli.exe --demo data
+.venv\Scripts\data-sweep-cli.exe data out --fill mean
 ```
 
-С uv короче: `uv run data-inspector-cli data out`.
+С uv короче: `uv run data-sweep-cli data out`.
 
 ## Запуск
 
 ```bash
-uv run data-inspector            # английский интерфейс
-uv run data-inspector --lang ru  # русский интерфейс
+uv run data-sweep            # английский интерфейс
+uv run data-sweep --lang ru  # русский интерфейс
 uv run python main.py            # то же без установки
 ```
 
@@ -84,10 +84,10 @@ uv run python main.py            # то же без установки
 Режим без интерфейса прогоняет тот же конвейер из скрипта:
 
 ```bash
-uv run data-inspector-cli --demo data
-uv run data-inspector-cli data out
-uv run data-inspector-cli data out --spline --axis timestamp --passes 2 --fill median
-uv run data-inspector-cli data out --lang ru
+uv run data-sweep-cli --demo data
+uv run data-sweep-cli data out
+uv run data-sweep-cli data out --spline --axis timestamp --passes 2 --fill median
+uv run data-sweep-cli data out --lang ru
 ```
 
 ## Стадии конвейера
@@ -137,7 +137,7 @@ uv run data-inspector-cli data out --lang ru
 
 ## Стиль вывода
 
-Один выбор на всю выгрузку, запоминается между запусками в `.data_inspector.json` в домашнем каталоге, на Windows это `%USERPROFILE%`.
+Один выбор на всю выгрузку, запоминается между запусками в `.data_sweep.json` в домашнем каталоге, на Windows это `%USERPROFILE%`.
 
 | Ключ | Действие |
 |---|---|

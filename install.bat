@@ -1,5 +1,5 @@
 @echo off
-rem Data Inspector installer for Windows.
+rem Data Sweep installer for Windows.
 rem Tier 1, uv is already on PATH.
 rem Tier 2, uv was installed by an earlier run into the user profile.
 rem Tier 3, Python exists but uv does not, use venv and pip.

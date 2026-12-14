@@ -30,7 +30,7 @@ def check_dependencies():
 def pick_language(argv):
     """Extract --lang before QApplication sees the arguments.
 
-    Priority: command line, DATA_INSPECTOR_LANG, otherwise en.
+    Priority: command line, DATA_SWEEP_LANG, otherwise en.
     """
     import argparse
     import os
@@ -38,7 +38,7 @@ def pick_language(argv):
     parser = argparse.ArgumentParser(add_help=True)
     parser.add_argument("--lang", choices=["en", "ru"], default=None)
     args, rest = parser.parse_known_args(argv)
-    return args.lang or os.environ.get("DATA_INSPECTOR_LANG"), rest
+    return args.lang or os.environ.get("DATA_SWEEP_LANG"), rest
 
 
 def run(argv=None) -> int:
@@ -56,7 +56,7 @@ def run(argv=None) -> int:
     from ui.main_window import MainWindow
 
     app = QApplication([sys.argv[0]] + rest)
-    app.setApplicationName("Data Inspector")
+    app.setApplicationName("Data Sweep")
     window = MainWindow()
     window.show()
     return app.exec()

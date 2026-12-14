@@ -7,7 +7,7 @@
 ```bash
 uv venv
 uv sync --extra dev
-uv run data-inspector
+uv run data-sweep
 ```
 
 Проверка, что код на месте:
@@ -25,7 +25,7 @@ uv run pytest -q        # 126 passed
 ```bat
 run.bat
 run.bat --lang ru
-.venv\Scripts\data-inspector-cli.exe data out --fill mean
+.venv\Scripts\data-sweep-cli.exe data out --fill mean
 ```
 
 `run.bat` выставляет PYTHONUTF8 и PYTHONIOENCODING, поэтому кириллица в журнале и в выводе консоли печатается нормально вместо вопросительных знаков на кодовой странице cp866 по умолчанию. Дальше всё в этом руководстве одинаково на всех платформах, в примерах отличается только разделитель путей.
@@ -156,13 +156,13 @@ i3,31,32,33         ccc,13,23,33
 `pipeline.py` прогоняет те же стадии без окон и без Qt.
 
 ```bash
-uv run data-inspector-cli --demo data
-uv run data-inspector-cli data out
-uv run data-inspector-cli data out --spline --axis timestamp --passes 2 --fill median
-uv run data-inspector-cli data out --no-keep-edges
+uv run data-sweep-cli --demo data
+uv run data-sweep-cli data out
+uv run data-sweep-cli data out --spline --axis timestamp --passes 2 --fill median
+uv run data-sweep-cli data out --no-keep-edges
 ```
 
-На Windows то же самое через `.venv\Scripts\data-inspector-cli.exe data out` или `uv run data-inspector-cli data out`.
+На Windows то же самое через `.venv\Scripts\data-sweep-cli.exe data out` или `uv run data-sweep-cli data out`.
 
 Фрагмент вывода глобального прогона:
 

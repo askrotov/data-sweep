@@ -12,7 +12,7 @@ Small files for trying the tool without preparing anything. The numbers below co
 The first two files are written by `make_demo` in `pipeline.py`, so the generated part of the catalog can be rebuilt:
 
 ```bash
-uv run data-inspector-cli --demo data
+uv run data-sweep-cli --demo data
 ```
 
 Then point the GUI at this directory, or run the whole pipeline headless:

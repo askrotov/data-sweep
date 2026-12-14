@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "data-inspector"
+name = "data-sweep"
 version = "0.2.1"
 description = "Inspect a catalog of tabular data files, clean outliers and gaps, compare statistics across processing stages"
 readme = "README.md"
@@ -33,8 +33,8 @@ parquet = ["pyarrow>=14"]
 dev = ["pytest>=7.4", "ruff>=0.4"]
 
 [project.scripts]
-data-inspector = "main:run"
-data-inspector-cli = "pipeline:main"
+data-sweep = "main:run"
+data-sweep-cli = "pipeline:main"
 
 [tool.setuptools]
 py-modules = ["main", "pipeline", "i18n", "texts"]

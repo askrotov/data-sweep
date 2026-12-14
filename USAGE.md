@@ -7,7 +7,7 @@ Step-by-step walkthrough of a full session. The interface is available in Englis
 ```bash
 uv venv
 uv sync --extra dev
-uv run data-inspector
+uv run data-sweep
 ```
 
 Sanity check of the code layout:
@@ -25,7 +25,7 @@ Double-click install.bat in the project root, even on a machine without Python. 
 ```bat
 run.bat
 run.bat --lang ru
-.venv\Scripts\data-inspector-cli.exe data out --fill mean
+.venv\Scripts\data-sweep-cli.exe data out --fill mean
 ```
 
 `run.bat` sets PYTHONUTF8 and PYTHONIOENCODING, so Cyrillic text in the log and in the CLI output prints correctly on the default cp866 console code page. Everything below in this guide is identical on Windows, only the path separator in examples differs.
@@ -156,13 +156,13 @@ On Windows, close the exported file in Excel before saving the same stage again,
 `pipeline.py` runs the same stages without windows and without Qt.
 
 ```bash
-uv run data-inspector-cli --demo data
-uv run data-inspector-cli data out
-uv run data-inspector-cli data out --spline --axis timestamp --passes 2 --fill median
-uv run data-inspector-cli data out --no-keep-edges
+uv run data-sweep-cli --demo data
+uv run data-sweep-cli data out
+uv run data-sweep-cli data out --spline --axis timestamp --passes 2 --fill median
+uv run data-sweep-cli data out --no-keep-edges
 ```
 
-On Windows the same is `.venv\Scripts\data-inspector-cli.exe data out` or `uv run data-inspector-cli data out`.
+On Windows the same is `.venv\Scripts\data-sweep-cli.exe data out` or `uv run data-sweep-cli data out`.
 
 Output of the global run:
 

@@ -1,6 +1,6 @@
-﻿# Data Inspector
+﻿# Data Sweep
 
-[![CI](https://github.com/askrotov/data-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/askrotov/data-inspector/actions/workflows/ci.yml)
+[![CI](https://github.com/askrotov/data-sweep/actions/workflows/ci.yml/badge.svg)](https://github.com/askrotov/data-sweep/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -12,7 +12,7 @@ Russian interface and documentation: [README_ru.md](README_ru.md).
 
 ## Why
 
-Raw measurement exports usually arrive as a pile of csv, txt and xlsx files spread over nested directories, with mixed encodings, semicolon or comma separators, a decimal comma, service lines before the header, gaps and spikes. Inspecting them one by one is slow and error-prone. Data Inspector walks the tree, marks the files that look like tables, loads the selected ones as DataFrames, and runs a documented cleaning pipeline where every stage keeps its own statistics snapshot, so you can see exactly what cleaning changed.
+Raw measurement exports usually arrive as a pile of csv, txt and xlsx files spread over nested directories, with mixed encodings, semicolon or comma separators, a decimal comma, service lines before the header, gaps and spikes. Inspecting them one by one is slow and error-prone. Data Sweep walks the tree, marks the files that look like tables, loads the selected ones as DataFrames, and runs a documented cleaning pipeline where every stage keeps its own statistics snapshot, so you can see exactly what cleaning changed.
 
 ## Features
 
@@ -44,8 +44,8 @@ Raw measurement exports usually arrive as a pile of csv, txt and xlsx files spre
 The project uses [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/askrotov/data-inspector.git
-cd data-inspector
+git clone https://github.com/askrotov/data-sweep.git
+cd data-sweep
 uv venv
 uv sync --extra dev
 ```
@@ -67,8 +67,8 @@ Two batch files sit in the project root: install.bat and run.bat. Double-click i
 ## Usage
 
 ```bash
-uv run data-inspector            # English interface
-uv run data-inspector --lang ru  # Russian interface
+uv run data-sweep            # English interface
+uv run data-sweep --lang ru  # Russian interface
 uv run python main.py            # the same without installation
 ```
 
@@ -77,10 +77,10 @@ Typical session: open a catalog, tick the files or folders, load them with the d
 Headless mode runs the same pipeline from a script:
 
 ```bash
-uv run data-inspector-cli --demo data
-uv run data-inspector-cli data out
-uv run data-inspector-cli data out --spline --axis timestamp --passes 2 --fill median
-uv run data-inspector-cli data out --lang ru
+uv run data-sweep-cli --demo data
+uv run data-sweep-cli data out
+uv run data-sweep-cli data out --spline --axis timestamp --passes 2 --fill median
+uv run data-sweep-cli data out --lang ru
 ```
 
 ## Pipeline stages
@@ -130,7 +130,7 @@ Removing records from the list is cascading: deleting a source record also drops
 
 ## Output style
 
-One choice for the whole export, remembered between runs in `.data_inspector.json` in your home directory, on Windows that is `%USERPROFILE%`.
+One choice for the whole export, remembered between runs in `.data_sweep.json` in your home directory, on Windows that is `%USERPROFILE%`.
 
 | Key | Effect |
 |---|---|

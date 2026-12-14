@@ -5,14 +5,14 @@
 поэтому доступен и ядру, и интерфейсу, и pipeline.py.
 
 Язык выбирается один раз при запуске: флаг --lang, переменная
-окружения DATA_INSPECTOR_LANG, сохранённая настройка, иначе en.
+окружения DATA_SWEEP_LANG, сохранённая настройка, иначе en.
 """
 from __future__ import annotations
 
 import os
 
 DEFAULT_LANG = "en"
-LANG = os.environ.get("DATA_INSPECTOR_LANG", DEFAULT_LANG).lower()
+LANG = os.environ.get("DATA_SWEEP_LANG", DEFAULT_LANG).lower()
 if LANG not in ("en", "ru"):
     LANG = DEFAULT_LANG
 
