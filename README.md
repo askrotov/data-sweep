@@ -1,18 +1,25 @@
 ﻿# Data Sweep
 
 [![CI](https://github.com/askrotov/data-sweep/actions/workflows/ci.yml/badge.svg)](https://github.com/askrotov/data-sweep/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/data-sweep)](https://pypi.org/project/data-sweep/)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 A desktop tool for inspecting a directory tree of tabular data files, loading the selected files into pandas, analyzing and cleaning them, and comparing statistics across processing stages. Built on PySide6-Essentials, pandas, numpy, scipy and matplotlib. The Qt dependency is the slim Essentials package, so the installed environment stays around a tenth of the full Qt bundle, no WebEngine or other addons. There is also a headless mode for scripts and cron jobs.
 
-Visual tour with screenshots: docs/PRESENTATION.md
+![Main window at startup](docs/img/01_main_empty.png)
+
+Visual tour with screenshots: [docs/PRESENTATION.md](docs/PRESENTATION.md).
 
 Russian interface and documentation: [README_ru.md](README_ru.md).
 
 ## Why
 
 Raw measurement exports usually arrive as a pile of csv, txt and xlsx files spread over nested directories, with mixed encodings, semicolon or comma separators, a decimal comma, service lines before the header, gaps and spikes. Inspecting them one by one is slow and error-prone. Data Sweep walks the tree, marks the files that look like tables, loads the selected ones as DataFrames, and runs a documented cleaning pipeline where every stage keeps its own statistics snapshot, so you can see exactly what cleaning changed.
+
+![Directory tree with data marks after a scan](docs/img/03_main_tree.png)
+
+The Data column answers yes, no or a question mark while marking is in progress, hovering a mark shows the reason: column count, detected separator, binary content, too few lines.
 
 ## Features
 
@@ -41,7 +48,27 @@ Raw measurement exports usually arrive as a pile of csv, txt and xlsx files spre
 
 ## Installation
 
-The project uses [uv](https://docs.astral.sh/uv/).
+The package is published on PyPI, so a plain pip install is enough for everyday use. Python 3.11 or newer is required.
+
+```bash
+pip install data-sweep
+data-sweep            # English interface
+data-sweep --lang ru  # Russian interface
+```
+
+All dependencies come with it: pandas, numpy, scipy, matplotlib, chardet, openpyxl, python-calamine and PySide6-Essentials. Only the Essentials part of Qt is installed, no WebEngine or other addons.
+
+To run it without installing anything into your current environment, use uv in one command:
+
+```bash
+uvx --from data-sweep data-sweep
+```
+
+Upgrade later with `pip install -U data-sweep`, and check the current version with `data-sweep-cli --version`.
+
+### From source
+
+For development, tests and working on the code, take the repository instead. The project uses [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/askrotov/data-sweep.git
@@ -62,30 +89,45 @@ Every package directory needs an empty `__init__.py`, otherwise the imports do n
 
 ### Windows
 
-Two batch files sit in the project root: install.bat and run.bat. Double-click install.bat on any machine, even one without Python at all. The script works in four tiers: it uses uv when uv is on PATH, then a uv installed by an earlier run under the user profile, then a system Python through venv and pip, and on a clean machine it downloads uv itself with the official PowerShell installer and lets uv fetch a standalone CPython 3.12, all without administrator rights. The install needs an internet connection, for a fully offline machine keep the manual route through python.org. The script finishes with an import check of pandas, numpy, scipy, PySide6, matplotlib and chardet. Double-click run.bat to open the interface, arguments pass through, so run.bat --lang ru starts the Russian interface. If the console script is not registered, the batch falls back to python main.py.
+The pip route works on Windows the same way: `pip install data-sweep` into any Python 3.11 or newer, then run `data-sweep` from the Start menu search or from cmd, the console scripts land in the Scripts directory of the environment, which is on PATH for a user install.
+
+Two batch files sit in the project root of a source checkout: install.bat and run.bat. Double-click install.bat on any machine, even one without Python at all. The script works in four tiers: it uses uv when uv is on PATH, then a uv installed by an earlier run under the user profile, then a system Python through venv and pip, and on a clean machine it downloads uv itself with the official PowerShell installer and lets uv fetch a standalone CPython 3.12, all without administrator rights. The install needs an internet connection, for a fully offline machine keep the manual route through python.org. The script finishes with an import check of pandas, numpy, scipy, PySide6, matplotlib and chardet. Double-click run.bat to open the interface, arguments pass through, so run.bat --lang ru starts the Russian interface. If the console script is not registered, the batch falls back to python main.py.
 
 ## Usage
+
+After a pip install the commands are on PATH directly:
+
+```bash
+data-sweep            # English interface
+data-sweep --lang ru  # Russian interface
+```
+
+From a source checkout the same commands run through uv:
 
 ```bash
 uv run data-sweep            # English interface
 uv run data-sweep --lang ru  # Russian interface
-uv run python main.py            # the same without installation
+uv run python main.py        # the same without installation
 ```
 
 Typical session: open a catalog, tick the files or folders, load them with the detected or overridden read parameters, run stage statistics, clean outliers globally or by spline, compare the stages, handle the gaps, save everything to disk.
 
-Headless mode runs the same pipeline from a script:
+Headless mode runs the same pipeline from a script, `data-sweep-cli` is installed together with the package:
 
 ```bash
-uv run data-sweep-cli --demo data
-uv run data-sweep-cli data out
-uv run data-sweep-cli data out --spline --axis timestamp --passes 2 --fill median
-uv run data-sweep-cli data out --lang ru
+data-sweep-cli --demo data
+data-sweep-cli data out
+data-sweep-cli data out --spline --axis timestamp --passes 2 --fill median
+data-sweep-cli data out --lang ru
 ```
+
+From a source checkout prefix them with `uv run`, for example `uv run data-sweep-cli data out`.
 
 ## Pipeline stages
 
 Every record stores its stage and a link to its parent, so lineage does not depend on file names.
+
+![Registry of loaded records with stages](docs/img/04_main_tables.png)
 
 | Code | Meaning |
 |---|---|
@@ -100,13 +142,31 @@ The Fm branch exists on purpose: it lets you compare the effect of the order of 
 
 Global methods look at the distribution of the whole column: IQR with a default threshold of 1.5, MAD with 3.5, z-score with 3.0. Columns with fewer than four points or zero spread are left alone.
 
+![Outlier diagnostics over the whole column](docs/img/07_tab_outliers.png)
+
 The spline method fits a smoothing spline to each selected column along a user-chosen axis column, computes residuals and applies a symmetric criterion to their distribution. It catches anomalies inside a growing series that global criteria miss. Smoothing is either a relative coefficient, where s equals the coefficient times the number of points times the variance, or an absolute s as in scipy. Duplicate axis values are averaged, at least eight points are required, gaps are bypassed during the fit without touching the data, and flags near the edges of the series are counted separately because they are less reliable. Each pass rebuilds the spline without the points flagged before, and you decide whether to run again or move on.
+
+![Spline fit with residuals](docs/img/22_plot_spline.png)
 
 Batch cleaning protects the edges. The first and the last valid point of a column are never deleted by a batch run or by the CLI, because a series that starts far from the rest, like the first mass of a sample that gains moisture, is a real reading rather than an error. The protection is a checkbox in both batch dialogs and the `--keep-edges` flag, on by default, and the report counts match what was actually deleted. In the view window the marks stay under manual control: switch on the edit mode and click a point on the plot to add or remove its flag.
 
 ## Interface
 
 Menus: File, Analysis, Processing, Service. The bottom bar holds the stage selector, stage statistics and comparison. Tabs: Tables, Statistics, Gaps, Outliers, Residuals, Comparison, Reports. The view window has two tabs, Tables and Plot.
+
+![Column statistics of a stage](docs/img/05_tab_stats.png)
+
+The plot tab draws the chosen numeric column with matplotlib: ordinary points as dots, flagged outliers as red crosses, filled cells as blue circles, missing values as orange ticks along the bottom edge.
+
+![Plot with marked outliers](docs/img/19_plot_marked.png)
+
+Gap filling by eight methods marks the touched cells, and they stay visible on the plot after the run.
+
+![Filled cells as blue circles](docs/img/26_plot_filled.png)
+
+Statistics comparison answers the main question of the pipeline, what exactly changed between the stages.
+
+![Stage comparison](docs/img/08_tab_compare.png)
 
 | Shortcut | Action |
 |---|---|
@@ -127,6 +187,12 @@ Menus: File, Analysis, Processing, Service. The bottom bar holds the stage selec
 | Esc | Cancel task |
 
 Removing records from the list is cascading: deleting a source record also drops its derived stages. Files on disk are never touched.
+
+## Two languages
+
+English is the default, Russian is one click away from the Service menu or the icon rail, or the flag `--lang ru`. No restart, every panel retranslates itself.
+
+![Russian interface](docs/img/28_main_ru.png)
 
 ## Output style
 
