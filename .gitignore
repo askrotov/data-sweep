@@ -27,3 +27,7 @@ cliout/
 tree.txt
 check.sh
 docs/data-sweep.pptxcliout/
+dist/
+*.egg-info/
+perl.sh
+rename_to_data_sweep.sh
